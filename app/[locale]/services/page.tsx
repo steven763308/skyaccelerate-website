@@ -83,7 +83,7 @@ export default async function ServicesPage({
                   {s.note && <div className="mt-3"><NoteBox>{s.note}</NoteBox></div>}
                   <Link
                     href="/contact"
-                    className="inline-block mt-4 text-xs tracking-wide2 uppercase underline underline-offset-4"
+                    className="link-arrow mt-5"
                   >
                     {tCommon("discussThisService")}
                   </Link>
@@ -132,7 +132,7 @@ export default async function ServicesPage({
                   </ul>
                   <Link
                     href="/contact"
-                    className="inline-block mt-4 text-xs tracking-wide2 uppercase underline underline-offset-4"
+                    className="link-arrow mt-5"
                   >
                     {tCommon("discussThisService")}
                   </Link>

@@ -16,6 +16,7 @@
   }
   body {
     @apply bg-paper text-ink antialiased;
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
     @apply font-display font-semibold;
@@ -59,16 +60,36 @@
     @apply border-t border-steel-line;
   }
 
+  /* Buttons share one size and rhythm: 48px tall, medium weight, a soft
+     lift on hover. An <Arrow /> inside nudges right on hover (.group). */
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 text-sm tracking-wide hover:bg-navy-700 transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] bg-ink text-paper px-6 py-3 text-sm font-medium tracking-wide shadow-[0_1px_2px_rgba(14,23,41,0.12)] hover:bg-navy-700 hover:shadow-[0_8px_20px_-6px_rgba(14,23,41,0.35)] transition-[background-color,box-shadow] duration-200;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] bg-paper text-ink px-6 py-3 text-sm font-medium tracking-wide hover:bg-white hover:shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] transition-[background-color,box-shadow] duration-200;
   }
 
   .btn-outline {
-    @apply inline-flex items-center gap-2 border border-ink/25 text-ink px-6 py-3.5 text-sm tracking-wide hover:border-ink transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] border border-ink/25 text-ink px-6 py-3 text-sm font-medium tracking-wide hover:border-ink hover:bg-ink/[0.03] transition-colors duration-200;
   }
 
   .btn-outline-light {
-    @apply inline-flex items-center gap-2 border border-paper/35 text-paper px-6 py-3.5 text-sm tracking-wide hover:border-paper transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] border border-paper/35 text-paper px-6 py-3 text-sm font-medium tracking-wide hover:border-paper hover:bg-paper/[0.06] transition-colors duration-200;
+  }
+
+  /* Quiet card surface for listings (case reviews, insights): a hairline
+     frame on white that warms and lifts slightly on hover. */
+  .card {
+    @apply relative bg-white/70 border border-steel-line p-7 md:p-8 transition-[border-color,box-shadow,background-color] duration-300;
+  }
+  .card-hover {
+    @apply hover:bg-white hover:border-ink/20 hover:shadow-[0_18px_40px_-20px_rgba(14,23,41,0.28)];
+  }
+
+  /* Small uppercase text link with an arrow — "View all", "Read article". */
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium tracking-wide2 uppercase text-ink border-b border-ink/30 pb-1 hover:border-ink transition-colors;
   }
 
   .container-content {

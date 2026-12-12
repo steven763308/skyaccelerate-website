@@ -59,7 +59,7 @@ export default async function InsightsPage({
                       </Link>
                     </h3>
                     {a.summary && <p className="mt-3 text-sm text-graphite leading-relaxed">{a.summary}</p>}
-                    <Link href={`/insights/${a.slug}`} className="mt-5 text-sm text-ink underline underline-offset-4 w-fit">
+                    <Link href={`/insights/${a.slug}`} className="link-arrow mt-6 w-fit">
                       {t("readArticle")}
                     </Link>
                   </StaggerItem>
@@ -88,11 +88,10 @@ export default async function InsightsPage({
                       <p className="text-xs text-graphite mb-3">{a.category}</p>
                       <h3 className="text-lg leading-snug">{a.title}</h3>
                     </div>
-                    {a.status && (
-                      <span className="inline-block mt-6 text-xs text-steel border border-steel-line px-2.5 py-1 w-fit">
-                        {a.status}
-                      </span>
-                    )}
+                    {/* Neutral tag, not the internal SAG status text. */}
+                    <span className="inline-block mt-6 text-[11px] tracking-wide2 uppercase text-steel border border-steel-line px-2.5 py-1 w-fit">
+                      {t("upcoming.eyebrow")}
+                    </span>
                   </StaggerItem>
                 ))}
               </Stagger>

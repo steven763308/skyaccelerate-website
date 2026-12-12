@@ -12,6 +12,7 @@ import { getSiteContent } from "@/lib/site-content";
 import { SiteContentProvider } from "@/components/SiteContentProvider";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import Analytics from "@/components/Analytics";
+import { MotionProvider } from "@/components/motion";
 
 const serif = Newsreader({
   subsets: ["latin"],
@@ -129,12 +130,14 @@ export default async function RootLayout({
       <body className="font-sans">
         <NextIntlClientProvider>
           <SiteContentProvider content={{ company, nav, serviceDropdownOptions }}>
-            <AnnouncementBanner announcement={announcement} />
-            <Header />
-            <main>{children}</main>
-            <Footer />
-            <WhatsAppButton />
-            <Analytics />
+            <MotionProvider>
+              <AnnouncementBanner announcement={announcement} />
+              <Header />
+              <main>{children}</main>
+              <Footer />
+              <WhatsAppButton />
+              <Analytics />
+            </MotionProvider>
           </SiteContentProvider>
         </NextIntlClientProvider>
       </body>

@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { SectionHeading, Eyebrow, Chevron } from "@/components/Bits";
+import { SectionHeading, Eyebrow, Chevron, Arrow, ViewAllLink } from "@/components/Bits";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { HomeHero } from "@/components/HomeHero";
 import { getSiteContent, isPublishedArticle } from "@/lib/site-content";
@@ -27,12 +27,12 @@ export default async function HomePage({
         <div className="container-content grid md:grid-cols-12 gap-10">
           <div className="md:col-span-4">
             <Eyebrow>{t("HomePage.intro.eyebrow")}</Eyebrow>
-            <h2 className="text-3xl md:text-4xl mt-5">
+            <h2 className="text-3xl md:text-[2.625rem] md:leading-[1.1] mt-5">
               {t("HomePage.intro.title")}
             </h2>
           </div>
-          <Reveal className="md:col-span-7 md:col-start-6" delay={0.1}>
-            <p className="text-lg leading-relaxed text-graphite">
+          <Reveal className="md:col-span-7 md:col-start-6 md:pt-9" delay={0.1}>
+            <p className="text-lg md:text-xl leading-relaxed text-ink-soft">
               {t("HomePage.intro.body")}
             </p>
           </Reveal>
@@ -49,7 +49,10 @@ export default async function HomePage({
             />
             <p className="text-sm text-graphite leading-relaxed max-w-xs">
               {t("HomePage.coreExpertise.note")}{" "}
-              <Link href="/cidb-advisory" className="underline underline-offset-4 text-ink">
+              <Link
+                href="/cidb-advisory"
+                className="text-ink border-b border-ink/30 hover:border-ink transition-colors"
+              >
                 {t("HomePage.coreExpertise.link")}
               </Link>
             </p>
@@ -59,7 +62,7 @@ export default async function HomePage({
               (item, i) => (
                 <StaggerItem
                   key={item.title}
-                  className={`flex gap-5 py-7 ${i > 0 ? "border-t border-steel-line" : ""}`}
+                  className={`flex gap-5 py-7 ${i > 0 ? "border-t border-steel-line" : "md:pt-2"}`}
                 >
                   <Chevron className="h-3 w-3 mt-2" tone="steel" />
                   <div>
@@ -83,19 +86,18 @@ export default async function HomePage({
             title={t("HomePage.process.title")}
             subtitle={t("HomePage.process.subtitle")}
           />
-          <Stagger className="grid md:grid-cols-5 gap-8">
+          <Stagger className="grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10">
             {processSteps.map((step, i) => (
-              <StaggerItem key={`${step.ref}-${i}`} className="relative">
-                <span className="font-serif text-4xl text-steel/50">
+              <StaggerItem key={`${step.ref}-${i}`} className="relative border-t border-steel-line pt-6">
+                {/* Short ink segment on the shared hairline marks each step. */}
+                <span aria-hidden className="absolute -top-px left-0 h-px w-10 bg-ink" />
+                <span className="font-serif text-[2.5rem] leading-none text-steel">
                   {step.ref}
                 </span>
-                <h3 className="text-lg mt-4 mb-3">{step.title}</h3>
+                <h3 className="text-lg mt-5 mb-2.5">{step.title}</h3>
                 <p className="text-sm text-graphite leading-relaxed">
                   {step.body}
                 </p>
-                {i < processSteps.length - 1 && (
-                  <span className="hidden md:block absolute top-4 -right-4 h-px w-8 bg-steel-line" />
-                )}
               </StaggerItem>
             ))}
           </Stagger>
@@ -110,18 +112,23 @@ export default async function HomePage({
             title={t("HomePage.why.title")}
             light
           />
-          <Stagger className="grid md:grid-cols-2 gap-x-14">
+          {/* Every item carries the same top rule, so the dividers stay
+              consistent on one column (mobile) and two (desktop). An odd
+              last item spans both columns instead of leaving a gap. */}
+          <Stagger className="grid md:grid-cols-2 gap-x-14 border-b border-paper/10">
             {differentiators.map((d, i) => (
               <StaggerItem
                 key={`${d.ref}-${i}`}
-                className={`flex gap-5 py-8 ${
-                  i >= 2 ? "border-t border-paper/10" : ""
+                className={`flex gap-5 py-8 border-t border-paper/10 ${
+                  differentiators.length % 2 === 1 && i === differentiators.length - 1
+                    ? "md:col-span-2 md:max-w-[calc(50%-1.75rem)]"
+                    : ""
                 }`}
               >
                 <Chevron className="h-3 w-3 mt-2" tone="paper" />
                 <div>
                   <h3 className="text-xl mb-2">{d.title}</h3>
-                  <p className="text-sm text-steel leading-relaxed">
+                  <p className="text-sm text-paper/65 leading-relaxed">
                     {d.body}
                   </p>
                 </div>
@@ -157,28 +164,29 @@ export default async function HomePage({
       {/* SECTION 7 — CASE REVIEWS */}
       <section className="section-pad bg-paper-dim border-y border-steel-line">
         <div className="container-content">
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-14">
+          <div className="flex items-end justify-between flex-wrap gap-x-6 gap-y-5 mb-12 md:mb-14">
             <SectionHeading
               eyebrow={t("HomePage.caseReviews.eyebrow")}
               title={t("HomePage.caseReviews.title")}
+              className=""
             />
-            <Link
-              href="/case-reviews"
-              className="text-xs tracking-wide2 uppercase underline underline-offset-4 mb-14"
-            >
-              {t("common.viewAll")}
-            </Link>
+            <ViewAllLink href="/case-reviews">{t("common.viewAll")}</ViewAllLink>
           </div>
-          <Stagger className="grid md:grid-cols-2 gap-10">
+          <Stagger className="grid md:grid-cols-2 gap-6">
             {caseReviews.slice(0, 2).map((c, idx) => (
-              <StaggerItem key={`${c.ref}-${idx}`} className="border-t border-steel-line pt-6">
-                <h3 className="text-lg mb-3">{c.category}</h3>
-                <p className="text-sm text-graphite leading-relaxed mb-4">
-                  {c.situation}
-                </p>
-                <p className="text-xs text-graphite/70 italic">
-                  {t("common.resultsVary")}
-                </p>
+              <StaggerItem key={`${c.ref}-${idx}`} className="h-full">
+                <Link href="/case-reviews" className="card card-hover group flex h-full flex-col">
+                  <h3 className="text-xl mb-3">{c.category}</h3>
+                  <p className="text-[15px] text-graphite leading-relaxed">
+                    {c.situation}
+                  </p>
+                  <div className="mt-auto pt-7 flex items-end justify-between gap-6">
+                    <p className="text-xs text-graphite/70 italic">
+                      {t("common.resultsVary")}
+                    </p>
+                    <Arrow className="text-ink/40 group-hover:text-ink" />
+                  </div>
+                </Link>
               </StaggerItem>
             ))}
           </Stagger>
@@ -188,55 +196,76 @@ export default async function HomePage({
       {/* SECTION 8 — INSIGHTS */}
       <section className="section-pad">
         <div className="container-content">
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-14">
+          <div className="flex items-end justify-between flex-wrap gap-x-6 gap-y-5 mb-12 md:mb-14">
             <SectionHeading
               eyebrow={t("HomePage.insights.eyebrow")}
               title={t("HomePage.insights.title")}
+              className=""
             />
-            <Link
-              href="/insights"
-              className="text-xs tracking-wide2 uppercase underline underline-offset-4 mb-14"
-            >
-              {t("common.viewAll")}
-            </Link>
+            <ViewAllLink href="/insights">{t("common.viewAll")}</ViewAllLink>
           </div>
-          <Stagger className="grid md:grid-cols-3 gap-8">
-            {/* Published articles first, then upcoming topics. */}
+          <Stagger className="grid md:grid-cols-3 gap-6">
+            {/* Published articles first, then upcoming topics. An upcoming
+                topic shows a neutral "Coming soon" tag rather than its
+                internal SAG status (e.g. "Draft — Pending Verification"). */}
             {[...insightPlaceholders.filter(isPublishedArticle), ...insightPlaceholders.filter((a) => !isPublishedArticle(a))]
               .slice(0, 3)
-              .map((a, i) => (
-                <StaggerItem key={a.slug || a.ref || i} className="border-t border-steel-line pt-5">
-                  <p className="text-xs text-graphite mb-3">{a.category}</p>
-                  <h3 className="text-base leading-snug">
-                    {isPublishedArticle(a) ? (
-                      <Link href={`/insights/${a.slug}`} className="hover:underline underline-offset-4">
-                        {a.title}
+              .map((a, i) => {
+                const published = isPublishedArticle(a);
+                const body = (
+                  <>
+                    <p className="text-[11px] font-medium tracking-wide2 uppercase text-graphite">
+                      {a.category}
+                    </p>
+                    <h3 className="text-lg leading-snug mt-4">{a.title}</h3>
+                    <div className="mt-auto pt-8 flex items-center justify-between">
+                      {published ? (
+                        <span className="text-xs font-medium tracking-wide2 uppercase text-ink">
+                          {t("InsightsPage.readArticle")}
+                        </span>
+                      ) : (
+                        <span className="text-[11px] tracking-wide2 uppercase text-steel border border-steel-line px-2.5 py-1">
+                          {t("InsightsPage.upcoming.eyebrow")}
+                        </span>
+                      )}
+                      {published && <Arrow className="text-ink/40 group-hover:text-ink" />}
+                    </div>
+                  </>
+                );
+                return (
+                  <StaggerItem key={a.slug || a.ref || i} className="h-full">
+                    {published ? (
+                      <Link href={`/insights/${a.slug}`} className="card card-hover group flex h-full flex-col">
+                        {body}
                       </Link>
                     ) : (
-                      a.title
+                      <div className="card flex h-full flex-col">{body}</div>
                     )}
-                  </h3>
-                  {!isPublishedArticle(a) && a.status && (
-                    <span className="inline-block mt-4 text-xs text-steel">{a.status}</span>
-                  )}
-                </StaggerItem>
-              ))}
+                  </StaggerItem>
+                );
+              })}
           </Stagger>
         </div>
       </section>
 
       {/* SECTION 9 — FINAL CTA */}
-      <section className="bg-navy-800 text-paper">
-        <Reveal className="container-content py-24 md:py-32 text-center">
-          <h2 className="text-3xl md:text-4xl max-w-2xl mx-auto">
+      <section className="relative bg-navy-800 text-paper overflow-hidden">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-28 -bottom-40 h-[460px] w-[460px] bg-paper/[0.035] mark-chevron"
+        />
+        <Reveal className="container-content relative py-24 md:py-32 text-center">
+          <Chevron className="h-3 w-3" tone="steel" />
+          <h2 className="text-3xl md:text-[2.75rem] md:leading-[1.1] max-w-2xl mx-auto mt-6">
             {t("HomePage.finalCta.title")}
           </h2>
-          <p className="text-steel mt-6 max-w-xl mx-auto leading-relaxed">
+          <p className="text-paper/70 text-[17px] mt-6 max-w-xl mx-auto leading-relaxed">
             {t("HomePage.finalCta.body")}
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-primary bg-paper text-ink hover:bg-steel/40">
+            <Link href="/contact" className="btn-light group">
               {t("common.requestConsultation")}
+              <Arrow />
             </Link>
             <a
               href={company.contact.whatsappHref}

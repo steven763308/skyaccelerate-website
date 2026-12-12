@@ -2,6 +2,7 @@
 
 import { ReactNode, useRef } from "react";
 import {
+  MotionConfig,
   motion,
   useScroll,
   useTransform,
@@ -9,13 +10,32 @@ import {
   Variants,
 } from "framer-motion";
 
+// Reduced motion
+// --------------
+// Every component below renders the SAME markup on the server and in the
+// browser. An earlier version branched on useReducedMotion() (null on the
+// server, true in the browser for visitors with "reduce motion" switched
+// on — Windows "Animation effects" off, iOS "Reduce Motion"): the server
+// sent opacity:0, the browser then dropped the animation that would have
+// faded it in, and every section stayed invisible for those visitors.
+// Instead, <MotionProvider> wraps the site in MotionConfig
+// reducedMotion="user": framer-motion then skips movement (slide, scale)
+// for those visitors but still runs the opacity fade, so content always
+// appears.
+
+export function MotionProvider({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 /** Fades and slides an element up as it enters the viewport. The single
  * building block used across the site for scroll-triggered reveals —
  * plays once, then stays put. */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 24,
   className,
   as = "div",
   viewportMargin = "-80px",
@@ -27,16 +47,15 @@ export function Reveal({
   as?: "div" | "span" | "li";
   viewportMargin?: string;
 }) {
-  const reduce = useReducedMotion();
   const MotionTag = motion[as];
 
   return (
     <MotionTag
       className={className}
-      initial={reduce ? undefined : { opacity: 0, y }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: `0px 0px ${viewportMargin} 0px` }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, delay, ease: EASE }}
     >
       {children}
     </MotionTag>
@@ -46,16 +65,16 @@ export function Reveal({
 const staggerContainer: Variants = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.04 },
+    transition: { staggerChildren: 0.1, delayChildren: 0.04 },
   },
 };
 
 const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 20 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.55, ease: EASE },
   },
 };
 
@@ -73,12 +92,7 @@ export function Stagger({
   viewportMargin?: string;
   as?: "div" | "ul";
 }) {
-  const reduce = useReducedMotion();
   const MotionTag = motion[as];
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   return (
     <MotionTag
@@ -102,13 +116,9 @@ export function StaggerItem({
   className?: string;
   as?: "div" | "li" | "article";
 }) {
-  const reduce = useReducedMotion();
   const MotionTag = motion[as];
   return (
-    <MotionTag
-      className={className}
-      variants={reduce ? undefined : staggerItem}
-    >
+    <MotionTag className={className} variants={staggerItem}>
       {children}
     </MotionTag>
   );
@@ -125,13 +135,12 @@ export function HeroIn({
   delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? undefined : { opacity: 0, y: 22 }}
-      animate={reduce ? undefined : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -139,19 +148,16 @@ export function HeroIn({
 }
 
 /** Oversized watermark mark that drifts slowly as the hero section
- * scrolls past — a subtle parallax touch rather than a static decal. */
+ * scrolls past — a subtle parallax touch rather than a static decal.
+ * Purely decorative, so it may differ between server and browser. */
 export function ParallaxWatermark({ className }: { className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
 
-  if (reduce) return <span aria-hidden className={className} />;
-
-  return (
-    <motion.span ref={ref} aria-hidden className={className} style={{ y }} />
-  );
+  return <motion.span ref={ref} aria-hidden className={className} style={{ y }} />;
 }

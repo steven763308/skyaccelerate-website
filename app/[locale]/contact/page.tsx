@@ -80,7 +80,7 @@ export default async function ContactPage({
                 href={company.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-3 text-xs tracking-wide2 uppercase underline underline-offset-4"
+                className="link-arrow mt-3"
               >
                 {tCommon("whatsappOurTeam")}
               </a>

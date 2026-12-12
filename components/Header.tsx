@@ -54,8 +54,11 @@ export default function Header() {
 
         <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
           {nav.map((item) => {
-            const linkClass = `inline-flex items-center gap-1.5 text-[13px] tracking-wide transition-colors ${
-              isActive(item) ? "text-ink" : "text-ink/75 hover:text-ink"
+            // Active page: ink text with a short rule beneath it.
+            const linkClass = `relative inline-flex items-center gap-1.5 text-[13px] tracking-wide transition-colors after:absolute after:left-0 after:-bottom-1 after:h-px after:bg-ink after:transition-all after:duration-300 ${
+              isActive(item)
+                ? "text-ink font-medium after:w-4"
+                : "text-ink/70 hover:text-ink after:w-0"
             }`;
             if (!item.children?.length) {
               return (

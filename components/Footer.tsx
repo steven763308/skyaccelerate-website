@@ -11,7 +11,7 @@ export default async function Footer() {
   const { company, nav, footerLegalLinks } = await getSiteContent(locale);
 
   return (
-    <footer className="bg-navy-800 text-paper">
+    <footer className="bg-navy-900 text-paper border-t border-paper/10">
       <div className="container-content pt-20 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           <div className="md:col-span-5">
@@ -95,7 +95,7 @@ export default async function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between gap-4 mt-8 text-xs text-steel">
           <p>
-            © {new Date().getFullYear()} {company.legalName}.{" "}
+            © {new Date().getFullYear()} {company.legalName.replace(/\.$/, "")}.{" "}
             {t("footer.rightsReserved")}
           </p>
           <div className="flex gap-6">

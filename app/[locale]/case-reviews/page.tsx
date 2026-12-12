@@ -120,7 +120,7 @@ export default async function CaseReviewsPage({
           <h2 className="text-2xl md:text-3xl mb-6 max-w-lg mx-auto">
             {t("cta.title")}
           </h2>
-          <Link href="/contact" className="btn-primary bg-paper text-ink hover:bg-steel/40">
+          <Link href="/contact" className="btn-light">
             {tCommon("requestConsultation")}
           </Link>
         </Reveal>
