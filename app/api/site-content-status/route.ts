@@ -4,8 +4,10 @@ import { getSiteConfig } from "@/lib/get-site-config";
 import { getSiteContent } from "@/lib/site-content";
 import { routing, type Locale } from "@/i18n/routing";
 
-// Diagnostics for the SAG connection. Open in a browser:
-//   /api/site-content-status?key=<WEBSITE_API_KEY>&locale=en
+// Diagnostics for the SAG connection:
+//   curl -H "x-website-key: <WEBSITE_API_KEY>" "https://<site>/api/site-content-status?locale=en"
+// The key goes in the header only: in the address it would stay in browser
+// history and server logs.
 // Shows whether this deployment is configured, what SAG returns right now
 // (uncached), and what the site is actually rendering (cached), so a silent
 // fallback to the built-in content can be explained.
@@ -22,7 +24,7 @@ const summarize = (sections: Record<string, unknown>) =>
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const expected = process.env.WEBSITE_API_KEY;
-  const provided = url.searchParams.get("key") || req.headers.get("x-website-key") || "";
+  const provided = req.headers.get("x-website-key") || "";
   if (!expected || !provided || !timingSafeEqual(digest(provided), digest(expected))) {
     return NextResponse.json(
       { error: "Unauthorized", websiteApiKeyConfigured: Boolean(expected) },

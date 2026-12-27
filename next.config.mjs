@@ -6,15 +6,16 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    formats: ["image/avif", "image/webp"],
-    // Images uploaded from SAG (Supabase Storage, public "website-assets" bucket).
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "*.supabase.co",
-        pathname: "/storage/v1/object/public/website-assets/**",
-      },
-    ],
+    formats: ["image/webp"],
+    // Images uploaded from SAG (Supabase Storage, public "website-assets"
+    // bucket) of our own two projects, staging and production. Not every
+    // supabase.co address: anyone can open a project there and have this
+    // site fetch and resize their files.
+    remotePatterns: ["kiywmkurvypngskgdjga", "lbfcdvyyidtriyeipjwq"].map((project) => ({
+      protocol: "https",
+      hostname: `${project}.supabase.co`,
+      pathname: "/storage/v1/object/public/website-assets/**",
+    })),
   },
 };
 

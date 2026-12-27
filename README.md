@@ -1,6 +1,6 @@
 # Sky Accelerate Group — Corporate Website
 
-Next.js 14 (App Router) + TypeScript + Tailwind CSS. Built to be deployed on Vercel and connected to skyaccelerate.com.
+Next.js 15 (App Router) + TypeScript + Tailwind CSS. Built to be deployed on Vercel and connected to skyaccelerate.com.
 
 ## Design system (v2 — revised after brand review)
 - **Palette**: warm paper background (`paper` / `paper-dim`) as the dominant surface, with deep navy (`navy`) reserved for the hero, footer and closing CTA only — not stacked dark section after dark section.
